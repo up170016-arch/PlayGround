@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101611" />
+  <title>DUSTLINE — Old Quarter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="Dustline tactical shooter game"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dustline home"><span class="brand-mark">D</span><span>DUSTLINE<small>FIELD OPERATIONS</small></span></a>
+      <div class="top-meta"><span class="live-dot"></span> TRAINING GROUNDS <i></i> OLD QUARTER <i></i> <span class="version">SECTOR 07</span></div>
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="menu-screen" id="menuScreen">
+      <div class="menu-copy">
+        <p class="eyebrow"><span></span> OPERATION 01 &nbsp; / &nbsp; SOLO DEPLOYMENT</p>
+        <h1>THE OLD<br/><em>QUARTER</em></h1>
+        <p class="lede">A quiet town. Three hostile operators.<br/>One clean shot changes everything.</p>
+        <div class="menu-stats"><div><b>03</b><span>HOSTILES</span></div><div><b>01</b><span>DEPLOYMENT</span></div><div><b>06:00</b><span>DAYLIGHT</span></div></div>
+        <button id="deployBtn" class="deploy-btn"><span>DEPLOY TO FIELD</span><b>↗</b></button>
+        <p class="sub-note">SOLO MATCH &nbsp;·&nbsp; CLASSIC RULESET &nbsp;·&nbsp; NO RESPAWNS</p>
+      </div>
+      <div class="menu-right">
+        <div class="intel-card"><div class="intel-head"><span>FIELD INTEL</span><span>▰▰▰▱</span></div><div class="intel-rule"></div><p>Abandoned since the border shifted. Sightlines are long, cover is scarce. Stay low, use the alleys, and don't waste your first magazine.</p><div class="intel-coord">34° 12′ N &nbsp; 69° 08′ E</div></div>
+        <div class="key-card"><span class="key-icon">⌨</span><div><b>FIELD CONTROLS</b><p>WASD move &nbsp;·&nbsp; Mouse aim<br/>Click fire &nbsp;·&nbsp; Shift sprint<br/>Space slide &nbsp;·&nbsp; Q operator skill<br/>R reload &nbsp;·&nbsp; Esc pause</p></div></div>
+      </div>
+      <div class="select-bar"><div class="select-label"><span class="tiny-cross">✣</span><span>CHOOSE YOUR<br/><b>OPERATOR</b></span></div><div class="operator-list" id="operatorList"></div><div class="selection-hint">01 — 04 <span>SELECT OPERATOR</span></div></div>
+      <div class="side-stamp">CLASSIFIED<br/>FIELD COPY <b>01</b></div>
+    </section>
+
+    <section class="game-hud hidden" id="gameHud">
+      <div class="hud-left"><div class="mission-tag"><span class="live-dot"></span><div><b>OLD QUARTER</b><small>SOLO · CLASSIC</small></div></div><div class="health-panel"><div class="health-row"><span>VITALS</span><b id="healthNum">100</b></div><div class="health-track"><i id="healthFill"></i></div><div class="armor-row"><span>ARMOR</span><div class="armor-track"><i id="armorFill"></i></div><b id="armorNum">65</b></div></div></div>
+      <div class="hud-center"><span class="match-label">MATCH TIME</span><b id="timer">06:00</b><span class="zone-status"><i></i> SAFE ZONE STABLE</span></div>
+      <div class="hud-right"><div class="enemies-left"><span>OPERATORS LEFT</span><b id="enemyCount">04 <small>/ 04</small></b></div><button id="pauseBtn" class="pause-btn" aria-label="Pause">Ⅱ</button><div class="mini-map"><canvas id="mapCanvas" width="180" height="130"></canvas><span class="map-label">OLD QUARTER <b>▴</b></span></div></div>
+      <div class="weapon-panel"><div class="weapon-icon">⌁</div><div class="weapon-name"><span>PRIMARY · ASSAULT</span><b>AK-74M <small>5.45 × 39</small></b></div><div class="ammo"><b id="ammo">30</b><span>/ 120</span></div><div class="reload-line"><i id="reloadLine"></i></div></div>
+      <div class="skill-panel"><span class="skill-key">Q</span><div><small>OPERATOR ABILITY</small><b id="skillName">ADRENALINE RUSH</b></div><div class="skill-meter"><i id="skillFill"></i></div></div>
+      <div class="hit-marker" id="hitMarker">×</div>
+      <div class="toast" id="toast"></div>
+      <div class="controls-mobile" id="mobileControls"><div class="stick-zone" id="stickZone"><div class="stick" id="stick"></div></div><button class="mobile-action" id="fireMobile">FIRE</button><button class="mobile-action skill-mobile" id="skillMobile">SKILL</button></div>
+    </section>
+
+    <section class="result-screen hidden" id="resultScreen"><div class="result-box"><span class="result-overline">OPERATION COMPLETE</span><h2 id="resultTitle">QUARTER<br/><em>SECURED</em></h2><p id="resultText">All hostiles neutralized.</p><div class="result-stats"><div><b id="resultKills">03</b><span>ELIMINATIONS</span></div><div><b id="resultAccuracy">78%</b><span>ACCURACY</span></div><div><b id="resultTime">02:14</b><span>TIME ALIVE</span></div></div><button class="deploy-btn" id="againBtn"><span>DEPLOY AGAIN</span><b>↗</b></button><button class="menu-return" id="menuBtn">RETURN TO BRIEFING</button></div></section>
+    <div class="pause-overlay hidden" id="pauseOverlay"><div><span class="eyebrow">FIELD PAUSED</span><h2>TAKE A<br/><em>BREATHER.</em></h2><button class="deploy-btn" id="resumeBtn"><span>RESUME OPERATION</span><b>↗</b></button><small>ESC TO RESUME</small></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
